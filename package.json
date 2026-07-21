@@ -129,7 +129,7 @@
     "html-entities": "^1.4.0",
     "i18n": "^0.11.1",
     "js-yaml": "^3.14.0",
-    "jsonwebtoken": "0.4.0",
+    "jsonwebtoken": "^9.0.3",
     "libxml2-wasm": "^0.7.1",
     "marsdb": "^0.6.11",
     "material-icons": "^1.13.14",
@@ -157,6 +157,10 @@
     "winston": "^3.16.0",
     "z85": "^0.0.2",
     "zod": "^4.4.3"
+  },
+  "overrides": {
+    "lodash": "4.17.21",
+    "cookiejar": "2.1.1"
   },
   "devDependencies": {
     "@cyclonedx/cyclonedx-npm": "^2.0.0||^3.0.0||^4.00",
