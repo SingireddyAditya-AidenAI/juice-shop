@@ -1,4 +1,4 @@
-FROM node:24 AS installer
+FROM node:24.20.0 AS installer
 COPY . /juice-shop
 WORKDIR /juice-shop
 RUN npm install -g typescript@^6.0.3
@@ -19,7 +19,11 @@ ARG CYCLONEDX_NPM_VERSION='^2.0.0||^3.0.0||^4.0.0'
 RUN npm install -g @cyclonedx/cyclonedx-npm@$CYCLONEDX_NPM_VERSION
 RUN npm run sbom
 
-FROM gcr.io/distroless/nodejs24-debian13
+FROM gcr.io/distroless/nodejs24-debian13:nonroot
+
+# Add a simple healthcheck script and expose a HEALTHCHECK instruction
+COPY --from=installer /juice-shop/healthcheck.js /healthcheck.js
+HEALTHCHECK --interval=30s --timeout=5s CMD ["/usr/bin/node", "/healthcheck.js"]
 ARG BUILD_DATE
 ARG VCS_REF
 LABEL maintainer="Bjoern Kimminich <bjoern.kimminich@owasp.org>" \
