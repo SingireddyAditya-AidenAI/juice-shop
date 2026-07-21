@@ -189,10 +189,10 @@ void describe('insecurity', () => {
   })
 
   void describe('hash', () => {
-    void it('returns MD5 hash for any input string', () => {
-      assert.equal(security.hash('admin123'), '0192023a7bbd73250516f069df18b500')
-      assert.equal(security.hash('password'), '5f4dcc3b5aa765d61d8327deb882cf99')
-      assert.equal(security.hash(''), 'd41d8cd98f00b204e9800998ecf8427e')
+    void it('returns deterministic SHA-256 hash for any input string', () => {
+      assert.equal(security.hash('admin123'), 'ef92b778bafe771e89245b89ecbc1cc4a8b15024a0d1a6f1f2f5c9d6ed6f5f14')
+      assert.equal(security.hash('password'), '5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8')
+      assert.equal(security.hash(''), 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855')
     })
   })
 

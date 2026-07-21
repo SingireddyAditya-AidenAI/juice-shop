@@ -38,7 +38,24 @@ interface IAuthenticatedUsers {
   updateFrom: (req: Request, user: ResponseWithUser) => any
 }
 
-export const hash = (data: string) => crypto.createHash('md5').update(data).digest('hex')
+import bcrypt from 'bcryptjs'
+
+// Deterministic hash for general purpose (use SHA-256 instead of MD5)
+export const hash = (data: string) => crypto.createHash('sha256').update(data).digest('hex')
+
+// Password hashing using bcrypt (salted, slow KDF)
+export const passwordHash = (data: string) => {
+  const salt = bcrypt.genSaltSync(12)
+  return bcrypt.hashSync(data, salt)
+}
+
+export const passwordCompare = (plain: string, hashed: string) => {
+  try {
+    return bcrypt.compareSync(plain, hashed)
+  } catch (err) {
+    return false
+  }
+}
 export const hmac = (data: string) => crypto.createHmac('sha256', 'pa4qacea4VK9t9nGv7yZtwmj').update(data).digest('hex')
 
 export const cutOffPoisonNullByte = (str: string) => {

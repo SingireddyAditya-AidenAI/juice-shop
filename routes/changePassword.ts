@@ -36,7 +36,7 @@ export function changePassword () {
       return
     }
 
-    if (currentPassword && security.hash(currentPassword) !== loggedInUser.data.password) {
+    if (currentPassword && !security.passwordCompare(currentPassword, loggedInUser.data.password)) {
       res.status(401).send(res.__('Current password is not correct.'))
       return
     }
@@ -48,10 +48,11 @@ export function changePassword () {
         return
       }
 
+      // Store new password using bcrypt via model setter
       await user.update({ password: newPasswordInString })
       challengeUtils.solveIf(
         challenges.changePasswordBenderChallenge,
-        () => user.id === 3 && !currentPassword && user.password === security.hash('slurmCl4ssic')
+        () => user.id === 3 && !currentPassword && security.passwordCompare('slurmCl4ssic', user.password)
       )
       res.json({ user })
     } catch (error) {

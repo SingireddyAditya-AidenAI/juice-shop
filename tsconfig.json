@@ -23,6 +23,10 @@
     "resolveJsonModule": true,
     "lib": [
       "es2020"
+    ],
+    "typeRoots": [
+      "./lib",
+      "./node_modules/@types"
     ]
   },
   "include": [
@@ -45,7 +49,6 @@
     "build",
     "vagrant",
     "data/static/codefixes/**",
-    "test/cypress/**",
-    "**/*.d.ts"
+    "test/cypress/**"
   ]
 }
