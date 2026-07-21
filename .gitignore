@@ -65,6 +65,9 @@ config/*.yml
 !config/oss.yml
 !config/defcon33.yml
 
+# Secret key files
+encryptionkeys/jwt
+
 # System Files
 .DS_Store
 
