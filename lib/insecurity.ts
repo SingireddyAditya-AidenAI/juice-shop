@@ -38,7 +38,12 @@ interface IAuthenticatedUsers {
   updateFrom: (req: Request, user: ResponseWithUser) => any
 }
 
-export const hash = (data: string) => crypto.createHash('md5').update(data).digest('hex')
+// Use SHA-256 for hashing instead of MD5 which is considered weak.
+// This is a general-purpose hash used across the app; for real password storage
+// a dedicated KDF like bcrypt/scrypt/argon2 is recommended. Switching to
+// SHA-256 is a minimal safe improvement here while preserving deterministic
+// behavior for existing uses in this codebase.
+export const hash = (data: string) => crypto.createHash('sha256').update(data).digest('hex')
 export const hmac = (data: string) => crypto.createHmac('sha256', 'pa4qacea4VK9t9nGv7yZtwmj').update(data).digest('hex')
 
 export const cutOffPoisonNullByte = (str: string) => {

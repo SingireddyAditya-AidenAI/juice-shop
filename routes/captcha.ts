@@ -19,7 +19,34 @@ export function captchas () {
     const secondOperator = operators[Math.floor((Math.random() * 3))]
 
     const expression = firstTerm.toString() + firstOperator + secondTerm.toString() + secondOperator + thirdTerm.toString()
-    const answer = eval(expression).toString() // eslint-disable-line no-eval
+
+    // Evaluate the simple three-term expression without using eval to avoid code injection.
+    // Respect operator precedence for '*', otherwise evaluate left-to-right for + and -.
+    const applyOp = (op: string, a: number, b: number) => {
+      switch (op) {
+        case '*': return a * b
+        case '+': return a + b
+        case '-': return a - b
+        default: return 0
+      }
+    }
+
+    let computed: number
+    if (firstOperator === '*' || secondOperator === '*') {
+      if (firstOperator === '*') {
+        const temp = applyOp(firstOperator, firstTerm, secondTerm)
+        computed = applyOp(secondOperator, temp, thirdTerm)
+      } else {
+        const temp = applyOp(secondOperator, secondTerm, thirdTerm)
+        computed = applyOp(firstOperator, firstTerm, temp)
+      }
+    } else {
+      // no multiplication involved; evaluate left-to-right
+      const temp = applyOp(firstOperator, firstTerm, secondTerm)
+      computed = applyOp(secondOperator, temp, thirdTerm)
+    }
+
+    const answer = computed.toString()
 
     const captcha = {
       captchaId,

@@ -5,6 +5,7 @@
 
 // @ts-expect-error FIXME no typescript definitions for z85 :(
 import z85 from 'z85'
+import crypto from 'node:crypto'
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
 import * as security from '../../lib/insecurity'
@@ -189,10 +190,14 @@ void describe('insecurity', () => {
   })
 
   void describe('hash', () => {
-    void it('returns MD5 hash for any input string', () => {
-      assert.equal(security.hash('admin123'), '0192023a7bbd73250516f069df18b500')
-      assert.equal(security.hash('password'), '5f4dcc3b5aa765d61d8327deb882cf99')
-      assert.equal(security.hash(''), 'd41d8cd98f00b204e9800998ecf8427e')
+    void it('returns SHA-256 hash for any input string', () => {
+      const expectedAdmin = crypto.createHash('sha256').update('admin123').digest('hex')
+      const expectedPassword = crypto.createHash('sha256').update('password').digest('hex')
+      const expectedEmpty = crypto.createHash('sha256').update('').digest('hex')
+
+      assert.equal(security.hash('admin123'), expectedAdmin)
+      assert.equal(security.hash('password'), expectedPassword)
+      assert.equal(security.hash(''), expectedEmpty)
     })
   })
 
