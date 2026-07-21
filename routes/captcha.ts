@@ -19,7 +19,17 @@ export function captchas () {
     const secondOperator = operators[Math.floor((Math.random() * 3))]
 
     const expression = firstTerm.toString() + firstOperator + secondTerm.toString() + secondOperator + thirdTerm.toString()
-    const answer = eval(expression).toString() // eslint-disable-line no-eval
+    // Evaluate expression safely without using eval
+    const applyOp = (a: number, b: number, op: string) => {
+      switch (op) {
+        case '*': return a * b
+        case '+': return a + b
+        case '-': return a - b
+        default: throw new Error('Unsupported operator')
+      }
+    }
+    const intermediate = applyOp(firstTerm, secondTerm, firstOperator)
+    const answer = applyOp(intermediate, thirdTerm, secondOperator).toString()
 
     const captcha = {
       captchaId,

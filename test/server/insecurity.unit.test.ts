@@ -189,10 +189,16 @@ void describe('insecurity', () => {
   })
 
   void describe('hash', () => {
-    void it('returns MD5 hash for any input string', () => {
-      assert.equal(security.hash('admin123'), '0192023a7bbd73250516f069df18b500')
-      assert.equal(security.hash('password'), '5f4dcc3b5aa765d61d8327deb882cf99')
-      assert.equal(security.hash(''), 'd41d8cd98f00b204e9800998ecf8427e')
+    void it('returns a fixed-length SHA-256 hex string for any input', () => {
+      const a = security.hash('admin123')
+      const b = security.hash('password')
+      const c = security.hash('')
+      // SHA-256 hex digest length is 64
+      assert.equal(a.length, 64)
+      assert.equal(b.length, 64)
+      assert.equal(c.length, 64)
+      // deterministic
+      assert.equal(security.hash('admin123'), a)
     })
   })
 

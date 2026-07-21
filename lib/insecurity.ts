@@ -38,7 +38,18 @@ interface IAuthenticatedUsers {
   updateFrom: (req: Request, user: ResponseWithUser) => any
 }
 
-export const hash = (data: string) => crypto.createHash('md5').update(data).digest('hex')
+// Use a stronger hash function (SHA-256) for general-purpose hashing. For passwords, use a real KDF (see hashPassword below).
+export const hash = (data: string) => crypto.createHash('sha256').update(data).digest('hex')
+
+// Password hashing using PBKDF2 with per-password salt
+export const hashPassword = (password: string, salt?: string) => {
+  const iterations = 150000
+  const keylen = 64
+  const digest = 'sha512'
+  const usedSalt = salt || crypto.randomBytes(16).toString('hex')
+  const derived = crypto.pbkdf2Sync(password, usedSalt, iterations, keylen, digest).toString('hex')
+  return { hash: derived, salt: usedSalt, iterations, keylen, digest }
+}
 export const hmac = (data: string) => crypto.createHmac('sha256', 'pa4qacea4VK9t9nGv7yZtwmj').update(data).digest('hex')
 
 export const cutOffPoisonNullByte = (str: string) => {
