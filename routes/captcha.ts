@@ -19,7 +19,22 @@ export function captchas () {
     const secondOperator = operators[Math.floor((Math.random() * 3))]
 
     const expression = firstTerm.toString() + firstOperator + secondTerm.toString() + secondOperator + thirdTerm.toString()
-    const answer = eval(expression).toString() // eslint-disable-line no-eval
+    const evaluateExpression = (expr: string): number => {
+      const m = expr.match(/^(\d+)([+\-*])(\d+)([+\-*])(\d+)$/)
+      if (!m) return 0
+      const a = Number(m[1])
+      const op1 = m[2]
+      const b = Number(m[3])
+      const op2 = m[4]
+      const c = Number(m[5])
+      const apply = (x: number, op: string, y: number) => {
+        if (op === '+') return x + y
+        if (op === '-') return x - y
+        return x * y
+      }
+      return apply(apply(a, op1, b), op2, c)
+    }
+    const answer = evaluateExpression(expression).toString()
 
     const captcha = {
       captchaId,
